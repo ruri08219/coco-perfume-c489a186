@@ -17,7 +17,17 @@ Twist: split citrus keeps the orange sparkle alive over patchouli instead of fad
 Patch-test your inner elbow first; keep from flame/eyes; skip sun on sprayed skin (bergamot)."""
 
 
+def check_gate(text):
+    """Mirror the sealed gate: UTF-8 text of 1-800 chars, not only whitespace."""
+    if not text.strip():
+        raise SystemExit("gate: entry is only whitespace")
+    if not 1 <= len(text) <= 800:
+        raise SystemExit(f"gate: entry is {len(text)} chars, outside 1-800")
+    text.encode("utf-8")  # raises if not encodable as UTF-8
+
+
 def main():
+    check_gate(TEXT)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(TEXT + "\n")
